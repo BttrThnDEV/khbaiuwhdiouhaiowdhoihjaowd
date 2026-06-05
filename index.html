@@ -39,10 +39,11 @@ html{background:#28314e}
   --header-h:48px;
   --tabbar-h:50px;
   --safe-top:env(safe-area-inset-top,0px);
-  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-bottom:0px;
+  --tabbar-total:calc(var(--tabbar-h) + var(--safe-bottom));
 }
-html{height:-webkit-fill-available}
-html,body{width:100%;max-width:100%;min-height:100%;min-height:100dvh;min-height:-webkit-fill-available;overflow:hidden;overflow-x:hidden;-webkit-text-size-adjust:100%;background:#28314e;overscroll-behavior:none}
+html{height:-webkit-fill-available;background:var(--navy-tab)}
+html,body{width:100%;max-width:100%;min-height:100%;min-height:100dvh;min-height:-webkit-fill-available;overflow:hidden;overflow-x:hidden;-webkit-text-size-adjust:100%;background:var(--navy-tab);overscroll-behavior:none}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;background:#28314e;color:var(--text-primary);-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-wrap:break-word}
 button,input{font-family:inherit;border:none;background:none;cursor:pointer}
 a{color:var(--link-blue);text-decoration:none}
@@ -58,10 +59,10 @@ a{color:var(--link-blue);text-decoration:none}
   #app,#faceid-overlay{visibility:hidden;pointer-events:none}
 }
 #app:has(#main-app.active){background:var(--page-bg)}
+#app:has(#main-app.active)::after{content:'';position:fixed;left:0;right:0;bottom:0;height:var(--safe-bottom);background:var(--navy-tab);z-index:49;pointer-events:none}
 #app.is-sliding{overflow:hidden}
 .screen{display:none;flex-direction:column;flex:1;min-height:0;overflow:hidden}
 .screen.active{display:flex}
-#main-app.screen.active:not(.slide-in){animation:appEnter .45s cubic-bezier(.22,1,.36,1) forwards}
 #app.is-sliding #login-screen.slide-out,#app.is-sliding #main-app.slide-in{position:absolute;inset:0;width:100%;height:100%;display:flex!important;flex-direction:column;will-change:transform;overflow:hidden}
 #login-screen.slide-out{z-index:2;animation:loginSlideOut .42s cubic-bezier(.32,.06,.24,1) forwards}
 #main-app.slide-in{z-index:1;animation:mainSlideIn .42s cubic-bezier(.32,.06,.24,1) forwards}
@@ -209,32 +210,35 @@ img,svg,video{max-width:100%}
 .section-card .section-sub{font-size:12px;color:var(--text-muted);padding:0 16px 8px}
 
 /* Promo card */
-.promo-card{background:var(--card-bg);border-radius:var(--card-radius);box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:12px;padding:18px 18px 18px 14px;border:1px solid #e8e8ed;border-left:4px solid var(--orange-bright);display:flex;gap:12px}
-.promo-card .promo-icon{flex-shrink:0;width:40px}
-.promo-card .promo-body h4{font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:6px;line-height:1.3}
-.promo-card .promo-body p{font-size:13px;color:var(--text-muted);line-height:1.4;margin-bottom:14px}
-.promo-card .promo-body{flex:1;display:flex;flex-direction:column;align-items:flex-start}
-.promo-card .promo-cta{display:inline-block;text-align:center;padding:9px 18px;border:1.5px solid var(--link-blue);border-radius:24px;color:var(--link-blue);font-size:14px;font-weight:500;margin-top:4px;align-self:flex-end}
+.promo-card{background:var(--card-bg);border-radius:var(--card-radius);box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:14px;padding:16px 16px 16px 12px;border:1px solid #e6e6eb;border-left:4px solid var(--orange-bright);display:flex;gap:10px;align-items:flex-start}
+.promo-card .promo-icon{flex-shrink:0;width:36px;padding-top:2px}
+.promo-card .promo-body h4{font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:5px;line-height:1.32;letter-spacing:-.02em}
+.promo-card .promo-body p{font-size:13px;color:var(--text-primary);line-height:1.42;margin-bottom:12px;opacity:.82}
+.promo-card .promo-body{flex:1;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.promo-card .promo-cta{display:inline-block;text-align:center;padding:8px 16px;border:1.5px solid var(--link-blue);border-radius:22px;color:var(--link-blue);font-size:14px;font-weight:500;margin-top:2px;align-self:flex-end;white-space:nowrap}
 
 /* Credit Card Graphic */
-.services-hero{background:var(--navy);padding:6px 16px 0;text-align:center;position:relative;z-index:1;flex-shrink:0}
-.services-hero .card-label{font-size:14px;color:#fff;margin-bottom:12px;font-weight:400}
-.credit-card{width:min(300px,calc(100% - 32px));max-width:100%;height:188px;margin:0 auto -96px;border-radius:12px;position:relative;z-index:1;
-  background:linear-gradient(180deg,#9ec8dc 0%,#6aadc8 22%,#5a9bb8 48%,#7ebad0 72%,#9ec8dc 100%);
-  box-shadow:0 8px 20px rgba(0,0,0,.28);overflow:hidden}
+.services-hero{background:var(--navy);padding:8px 16px 0;text-align:center;position:relative;z-index:1;flex-shrink:0}
+.services-hero .card-label{font-size:14px;color:#fff;margin-bottom:14px;font-weight:400;letter-spacing:-.01em}
+.credit-card{width:min(296px,calc(100% - 28px));max-width:100%;height:184px;margin:0 auto -92px;border-radius:11px;position:relative;z-index:1;
+  background:linear-gradient(175deg,#b8d4e4 0%,#8ebdd4 18%,#6ea8c4 42%,#7eb5cf 68%,#a5cce0 100%);
+  box-shadow:0 10px 24px rgba(0,0,0,.32);overflow:hidden}
 .credit-card::before{content:'';position:absolute;inset:0;
-  background:repeating-linear-gradient(90deg,transparent,transparent 2px,rgba(255,255,255,.06) 2px,rgba(255,255,255,.06) 3px)}
+  background:repeating-linear-gradient(0deg,transparent,transparent 1px,rgba(255,255,255,.05) 1px,rgba(255,255,255,.05) 2px,rgba(0,0,0,.02) 2px,rgba(0,0,0,.02) 3px)}
 .credit-card::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,transparent 38%,rgba(0,0,0,.06) 100%)}
-.credit-card .chip{position:absolute;left:30px;top:50%;transform:translateY(-50%);width:40px;height:32px;border-radius:5px;
-  background:linear-gradient(135deg,#f0e6cc,#d4c4a0,#e0d0b0);border:1px solid #b0a080;z-index:2;box-shadow:inset 0 1px 2px rgba(255,255,255,.4)}
+  background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,transparent 42%,rgba(0,0,0,.08) 100%)}
+.credit-card .chip{position:absolute;left:28px;top:50%;transform:translateY(-50%);width:38px;height:30px;border-radius:5px;
+  background:linear-gradient(145deg,#f5ecd8 0%,#d9c9a8 45%,#c4b08a 100%);border:1px solid #a89878;z-index:2;box-shadow:inset 0 1px 3px rgba(255,255,255,.5),0 1px 2px rgba(0,0,0,.15)}
+.credit-card .chip::before{content:'';position:absolute;inset:5px 6px;border:1px solid rgba(160,140,100,.35);border-radius:2px}
 .credit-card .card-discover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;line-height:0}
-.credit-card .card-it{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;
-  background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--navy);border:2px solid #1c213a;z-index:2;font-style:italic}
+.credit-card .card-discover img{width:128px;height:auto;display:block}
+.credit-card .card-it{position:absolute;right:22px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(145deg,#f0f0f0,#c8c8c8);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;border:2px solid rgba(255,255,255,.55);z-index:2;font-style:italic;text-shadow:0 1px 1px rgba(0,0,0,.25);letter-spacing:-.02em}
 .services-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--page-bg)}
 .services-body{position:relative;z-index:3;padding-bottom:8px}
-.services-menu-card{background:var(--card-bg);border-radius:16px 16px var(--card-radius) var(--card-radius);box-shadow:0 -4px 12px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.04);margin:0 16px 14px;padding:0;overflow:hidden}
-.services-content-pad{padding:0 16px 12px}
+.services-menu-card{background:var(--card-bg);border-radius:16px 16px var(--card-radius) var(--card-radius);box-shadow:0 -6px 16px rgba(0,0,0,.1),0 2px 8px rgba(0,0,0,.05);margin:0 16px 12px;padding:6px 0 0;overflow:hidden}
+.services-menu-card .list-item{padding:15px 16px}
+.services-content-pad{padding:0 16px 16px}
 
 /* Footer legal */
 .legal-footer{text-align:center;padding:20px 16px 8px}
@@ -246,9 +250,10 @@ img,svg,video{max-width:100%}
 .btn-logout-outline{display:block;margin:16px auto;padding:12px 48px;border:1.5px solid var(--link-blue);border-radius:24px;color:var(--link-blue);font-size:15px;font-weight:500;background:#fff;text-align:center;width:fit-content}
 
 /* Bottom Tab Bar */
-.tab-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;width:100%;max-width:100%;margin:0 auto;background:var(--navy-tab);display:none;align-items:flex-end;justify-content:space-around;padding:5px 0 calc(var(--safe-bottom) + 2px);flex-shrink:0;box-sizing:border-box}
-#main-app.screen.active .tab-bar{display:flex}
-#main-app.screen.active{padding-bottom:calc(var(--tabbar-h) + var(--safe-bottom) + 4px)}
+.tab-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;width:100%;max-width:100%;margin:0;background:var(--navy-tab);display:none;align-items:flex-end;justify-content:space-around;padding:6px 0 var(--safe-bottom);min-height:var(--tabbar-total);box-sizing:border-box}
+#app:has(#main-app.active) .tab-bar{display:flex}
+#main-app.screen.active{flex:1;min-height:0;padding-bottom:0}
+.tab-scroll{padding-bottom:var(--tabbar-total)}
 .tab-item{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;cursor:pointer;padding:0 0 2px}
 .tab-item .tab-icon{font-size:20px;line-height:22px;width:22px;height:22px;display:inline-block;text-align:center;vertical-align:middle;font-style:normal;font-variant:normal;text-rendering:auto;-webkit-font-smoothing:antialiased;color:rgba(255,255,255,.75)}
 .tab-item .tab-icon.fa-regular{font-weight:400}
@@ -264,7 +269,7 @@ img,svg,video{max-width:100%}
 .sub-header .back-btn{width:40px;display:flex;align-items:center;color:#fff}
 .sub-header .sub-title{flex:1;text-align:center;font-size:17px;font-weight:600;color:#fff}
 .sub-header .header-spacer{width:40px}
-.sub-content{flex:1;padding:16px;padding-bottom:calc(16px + var(--safe-bottom));background:var(--page-bg)}
+.sub-content{flex:1;padding:16px;padding-bottom:calc(16px + var(--tabbar-total));background:var(--page-bg)}
 
 /* Sub-screen specific */
 .txn-item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--divider);transition:transform .1s cubic-bezier(.4,0,.2,1),opacity .1s ease,background .15s ease}
@@ -804,9 +809,9 @@ img,svg,video{max-width:100%}
       <div class="tab-scroll services-scroll">
         <div class="services-hero">
           <div class="card-label">Garrett's Card (Ending 9322)</div>
-          <div class="credit-card">
+            <div class="credit-card">
             <div class="chip"></div>
-            <div class="card-discover"><img src="assets/discover-card-logo.png" alt="Discover" width="132" height="22"></div>
+            <div class="card-discover"><img src="assets/discover-card-logo.png" alt="Discover" width="128" height="22"></div>
             <div class="card-it">it</div>
           </div>
         </div>
@@ -815,13 +820,13 @@ img,svg,video{max-width:100%}
             <div class="list-item" data-nav="manage-cards"><span class="li-text">Manage Cards &amp; Devices</span><span class="li-chevron-muted">›</span></div>
             <div class="list-item is-static"><span class="li-text">Add or Manage Authorized Users</span><span class="li-chevron-muted">›</span></div>
             <div class="list-item is-static"><span class="li-text">Credit Line Increase</span><span class="li-chevron-muted">›</span></div>
-            <div class="list-item is-static"><span class="li-text">Create or Change Cash PIN</span><span class="li-chevron-muted">›</span></div>
+            <div class="list-item is-static"><span class="li-text">Create or Change Cash Pin</span><span class="li-chevron-muted">›</span></div>
             <div class="list-item is-static"><span class="li-text">Balance Transfer</span><span class="li-chevron-muted">›</span></div>
           </div>
           <div class="services-content-pad">
             <div class="promo-card">
               <div class="promo-icon">
-                <svg width="32" height="40" viewBox="0 0 32 40" fill="none"><text x="4" y="8" font-size="7" fill="#e86e25">✦</text><text x="14" y="4" font-size="6" fill="#e86e25">✦</text><text x="22" y="9" font-size="5" fill="#e86e25">✦</text><path d="M16 14L20 22H28L22 27L24 35L16 31L8 35L10 27L4 22H12L16 14Z" stroke="#1c213a" stroke-width="1.5" fill="none"/></svg>
+                <svg width="34" height="42" viewBox="0 0 34 42" fill="none" aria-hidden="true"><path d="M6 4l1.2 2.4M14 2l.8 2.6M22 5l1.4 2.2" stroke="#e86e25" stroke-width="1.4" stroke-linecap="round"/><path d="M5.5 6.5l1.8 1.2M13.5 4.5l1.4 1.8M21.5 7.5l1.6 1.4" stroke="#ff6600" stroke-width="1.2" stroke-linecap="round"/><path d="M17 15l4.2 7.2H29l-5.4 4.2 2.2 7.4L17 30.8l-8.8 2.8 2.2-7.4L5 22.2h7.8L17 15z" stroke="#1c213a" stroke-width="1.55" fill="none" stroke-linejoin="round"/></svg>
               </div>
               <div class="promo-body">
                 <h4>Don't lose out on using your free benefits</h4>
@@ -902,7 +907,9 @@ img,svg,video{max-width:100%}
     <!-- populated by JS showSub -->
   </div>
 
-  <!-- Bottom Tab Bar -->
+</div><!-- main-app -->
+
+  <!-- Bottom Tab Bar (outside main-app so fixed positioning isn't clipped by transforms) -->
   <div class="tab-bar" id="tab-bar">
     <div class="tab-item active" data-tab="activity" onclick="switchTab('activity')">
       <i class="tab-icon fa-regular fa-rectangle-list" aria-hidden="true"></i>
@@ -925,7 +932,6 @@ img,svg,video{max-width:100%}
       <span class="tab-label">More</span>
     </div>
   </div>
-</div><!-- main-app -->
 
 </div><!-- app -->
 
@@ -940,6 +946,19 @@ img,svg,video{max-width:100%}
 const LEGAL_LOGOS=`<div class="legal-logos"><img class="logo-svg" src="assets/equal-housing.svg" alt="Equal Housing Lender"><img class="logo-svg logo-fdic" src="assets/member-fdic.svg" alt="Member FDIC"></div>`;
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+function initSafeArea(){
+  const probe=document.createElement('div');
+  probe.style.cssText='position:fixed;bottom:0;left:0;padding-bottom:constant(safe-area-inset-bottom);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  let sb=parseFloat(getComputedStyle(probe).paddingBottom)||0;
+  document.body.removeChild(probe);
+  const standalone=window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
+  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if(!sb&&(standalone||ios))sb=34;
+  document.documentElement.style.setProperty('--safe-bottom',sb+'px');
+}
+initSafeArea();
+window.addEventListener('resize',initSafeArea);
 function lockPortrait(){
   try{
     if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('portrait').catch(()=>{});
@@ -950,12 +969,19 @@ lockPortrait();
 
 const LS_Q2='discover_q2_active';
 const loadedTabs=new Set();
+let skipNextTabSkeleton=false;
 function ensureLoggedOut(){
   document.getElementById('main-app')?.classList.remove('active','slide-in');
   document.getElementById('login-screen')?.classList.remove('active','slide-out','login-enter');
   document.getElementById('faceid-overlay')?.classList.remove('active');
   document.getElementById('app')?.classList.remove('is-sliding');
+  skipNextTabSkeleton=false;
   loadedTabs.clear();
+  document.querySelectorAll('.tab-scroll.is-loading').forEach(scroll=>{
+    scroll.classList.remove('is-loading');
+    clearTimeout(scroll._skTimer);
+    showTabContentPlain(scroll);
+  });
 }
 ensureLoggedOut();
 const CASHBACK_BALANCE=25;
@@ -1170,18 +1196,15 @@ function staggerChildren(parent,selector,delayStart=0,step=0.05){
 function staggerTabContent(scroll,tab){
   const content=scroll.querySelector('.tab-content');
   if(!content)return;
+  if(tab==='services'){
+    content.querySelector('.credit-card')?.classList.remove('card-reveal');
+    return;
+  }
   [...content.children].forEach((el,i)=>staggerEl(el,i*0.07));
   const inner=content.querySelector('.tab-scroll-inner');
   if(inner) staggerChildren(inner,':scope > *',0.12,0.05);
-  const body=content.querySelector('.services-body');
-  if(body) staggerChildren(body,':scope > *',0.1,0.06);
   if(tab==='activity') content.querySelector('.balance-hero')?.classList.add('reveal');
-  if(tab==='payments'){
-    content.querySelector('.payments-hero')?.classList.add('reveal');
-  }
-  if(tab==='services'){
-    content.querySelector('.credit-card')?.classList.add('card-reveal');
-  }
+  if(tab==='payments') content.querySelector('.payments-hero')?.classList.add('reveal');
 }
 
 function resetTabAnimations(scroll){
@@ -1193,8 +1216,32 @@ function resetTabAnimations(scroll){
   content.querySelector('.credit-card')?.classList.remove('card-reveal');
 }
 
+function showTabContentPlain(scroll){
+  resetTabAnimations(scroll);
+}
+
+const FIRST_LOAD_SK_MS=480;
+
+function prepActivitySkeleton(){
+  isFirstAppLoad=true;
+  loadedTabs.add('activity');
+  const scroll=document.getElementById('tab-activity')?.querySelector('.tab-scroll');
+  if(!scroll)return;
+  const sk=scroll.querySelector('.tab-skeleton');
+  resetTabAnimations(scroll);
+  if(sk) sk.innerHTML=getTabSkeleton('activity');
+  scroll.classList.add('is-loading');
+  clearTimeout(scroll._skTimer);
+  scroll._skTimer=setTimeout(()=>{
+    scroll.classList.remove('is-loading');
+    showTabContentPlain(scroll);
+    isFirstAppLoad=false;
+  },FIRST_LOAD_SK_MS);
+}
+
 function runTabSkeleton(scroll,tab){
   if(loadedTabs.has(tab)){
+    if(scroll.classList.contains('is-loading'))return;
     staggerTabContent(scroll,tab);
     return;
   }
@@ -1205,22 +1252,37 @@ function runTabSkeleton(scroll,tab){
   sk.innerHTML=getTabSkeleton(tab);
   scroll.classList.add('is-loading');
   clearTimeout(scroll._skTimer);
-  const delay=isFirstAppLoad&&tab==='activity'?700:420;
+  const delay=420;
   scroll._skTimer=setTimeout(()=>{
     scroll.classList.remove('is-loading');
     staggerTabContent(scroll,tab);
-    if(isFirstAppLoad){isFirstAppLoad=false}
   },delay);
 }
 
 const SLIDE_MS=420;
+
+function activateTab(tab,skipSkeleton){
+  haptic(6);
+  currentTab=tab;
+  navStack=[];
+  closeSub();
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+tab));
+  document.querySelectorAll('.tab-item').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
+  updateHeader(tab);
+  const scroll=document.getElementById('tab-'+tab)?.querySelector('.tab-scroll');
+  if(scroll){
+    scroll.scrollTop=0;
+    if(!skipSkeleton) runTabSkeleton(scroll,tab);
+  }
+}
+
 function finishEnterApp(){
   syncLastLogin();
   renderRecentTxns();
   renderPostedPayments();
   initQ2State();
-  isFirstAppLoad=true;
-  switchTab('activity');
+  activateTab('activity',skipNextTabSkeleton);
+  skipNextTabSkeleton=false;
 }
 function enterApp(fromLogin){
   const login=document.getElementById('login-screen');
@@ -1230,6 +1292,8 @@ function enterApp(fromLogin){
   const overlay=document.getElementById('faceid-overlay');
   if(overlay){overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true')}
   if(fromLogin&&login.classList.contains('active')){
+    prepActivitySkeleton();
+    skipNextTabSkeleton=true;
     app.classList.add('is-sliding');
     main.classList.add('active','slide-in');
     login.classList.add('slide-out');
@@ -1280,15 +1344,7 @@ function doLogout(){
   setTimeout(()=>login.classList.remove('login-enter'),900);
 }
 function switchTab(tab){
-  haptic(6);
-  currentTab=tab;
-  navStack=[];
-  closeSub();
-  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+tab));
-  document.querySelectorAll('.tab-item').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
-  updateHeader(tab);
-  const scroll=document.getElementById('tab-'+tab)?.querySelector('.tab-scroll');
-  if(scroll){scroll.scrollTop=0;runTabSkeleton(scroll,tab)}
+  activateTab(tab,false);
 }
 function updateHeader(tab){
   const logo=document.getElementById('header-logo');
